@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAST to MOST Mastered — English Specialization Survey</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0f172a',
+            brand: {
+              DEFAULT: '#1d4ed8',
+              dark: '#1e3a8a',
+              light: '#eff6ff',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* High-contrast accessible focus ring */
+    *:focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+
+    /* Smooth custom radio card selection */
+    .rating-radio:checked + .rating-pill {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+      font-weight: 700;
+    }
+
+    .rating-radio:focus-visible + .rating-pill {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+    }
+
+    /* Skip link styling */
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 16px;
+      z-index: 100;
+      transition: top 0.15s ease;
+    }
+    .skip-link:focus {
+      top: 12px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-200 selection:text-slate-900">
+  <!-- Skip to Main Content Link for Keyboard & Screen Reader Users -->
+  <a href="#main-content" class="skip-link bg-blue-800 text-white font-semibold px-4 py-2.5 rounded-lg shadow-lg focus:outline-none">
+    Skip to main content
+  </a>
+
+  <!-- Live Announcement Region for Screen Readers -->
+  <div id="aria-live-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="aria-live-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shrink-0" aria-hidden="true">
+          EN
+        </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            English Specialization Diagnostic
+          </p>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+            LEAST to MOST Mastered
+          </h1>
+        </div>
+      </div>
+
+      <!-- Mode Switcher & Share Link -->
+      <nav aria-label="View mode and sharing controls" class="flex flex-wrap items-center gap-2">
+        <div role="tablist" aria-label="Application Views" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button
+            id="tab-student"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="view-student"
+            class="px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-blue-700 text-white shadow-xs min-h-[40px]"
+          >
+            Student Survey
+          </button>
+          <button
+            id="tab-teacher"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="view-teacher"
+            class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-white/70 transition min-h-[40px]"
+          >
+            Teacher Live Dashboard
+          </button>
+        </div>
+
+        <button
+          id="btn-copy-link"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 active:bg-slate-200 transition min-h-[40px]"
+          aria-label="Copy shareable survey link to clipboard"
+        >
+          <svg class="w-4 h-4 text-blue-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span id="copy-link-label">Copy Share Link</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Connection Status Strip -->
+    <div class="bg-slate-900 text-slate-100 text-xs py-1.5 px-4">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="sync-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+          <span id="sync-status-text">Connecting to live sync...</span>
+        </div>
+        <div class="text-slate-300">
+          Scale: <strong class="text-white">1</strong> = Least Mastered &rarr; <strong class="text-white">5</strong> = Most Mastered
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Toast / Status Banner -->
+    <div id="global-toast" class="hidden mb-6 rounded-xl border p-4 text-sm font-medium shadow-xs" role="status" aria-live="polite"></div>
+
+    <!-- ===================================================================== -->
+    <!-- STUDENT SURVEY VIEW                                                   -->
+    <!-- ===================================================================== -->
+    <section id="view-student" aria-labelledby="student-heading" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+        <h2 id="student-heading" class="text-xl sm:text-2xl font-bold text-slate-900">
+          Student Self-Assessment: Least to Most Mastered
+        </h2>
+        <p class="mt-2 text-slate-700 leading-relaxed">
+          Rate your current mastery across all <strong>18 English Specialization fields</strong> from
+          <strong>1 (Least Mastered)</strong> to <strong>5 (Most Mastered)</strong>. You can use the rating buttons,
+          adjust order with <em>Move Up / Move Down</em>, or toggle the <em>Least-to-Most Mastery Preview</em> to review
+          the areas where you need the most support.
+        </p>
+
+        <!-- Quick Helper Toolbar -->
+        <div class="mt-5 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="btn-sample-fill"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition min-h-[40px]"
+            >
+              Quick-Fill Sample Ratings
+            </button>
+            <button
+              id="btn-clear-ratings"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 transition min-h-[40px]"
+            >
+              Reset Ratings
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="completion-counter" class="text-sm font-bold text-blue-800 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl">
+              0 / 18 Rated
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Survey Form -->
+      <form id="survey-form" novalidate class="space-y-6">
+        <!-- Optional Student Identity -->
+        <fieldset class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <legend class="text-base sm:text-lg font-bold text-slate-900 px-1">
+            Student Information (Optional)
+          </legend>
+          <p class="text-sm text-slate-600 mt-1 mb-4">
+            You may enter your name or student ID, or leave both blank to submit anonymously.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Full Name <span class="font-normal text-slate-500">(Optional)</span>
+              </label>
+              <input
+                id="student-name"
+                name="studentName"
+                type="text"
+                autocomplete="name"
+                placeholder="e.g., Maria Santos (or leave blank)"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-700 min-h-[44px]"
+              />
+            </div>
+            <div>
+              <label for="student-id" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                Student ID / Section <span class="font-normal text-slate-500">(Optional)</span>
+              </label>
+              <input
+                id="student-id"
+                name="studentId"
+                type="text"
+                placeholder="e.g., BSEd-Eng-3A-2026-014"
+                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 placeholder:text-slate-400 focus:border-blue-700 min-h-[44px]"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Validation Error Summary (Shown only when incomplete on submit) -->
+        <div
+          id="form-validation-alert"
+          role="alert"
+          aria-live="assertive"
+          class="hidden rounded-2xl bg-rose-50 border-2 border-rose-600 p-4 sm:p-5 text-rose-950"
+        >
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-rose-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+            </svg>
+            <div>
+              <h3 class="font-bold text-base text-rose-900">Please complete all 18 ratings before submitting</h3>
+              <p id="validation-detail" class="text-sm text-rose-900 mt-1"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 18 English Specialization Fields -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">
+                18 English Specialization Topics
+              </h3>
+              <p class="text-sm text-slate-600">
+                Select 1 (Least Mastered) through 5 (Most Mastered) for each topic.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="btn-toggle-sorted-preview"
+                type="button"
+                aria-pressed="false"
+                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-300 transition min-h-[40px]"
+              >
+                Preview: Least &rarr; Most Mastered
+              </button>
+            </div>
+          </div>
+
+          <div id="topics-list-container" class="space-y-4">
+            <!-- Populated dynamically in exact required order 1..18 -->
+          </div>
+        </div>
+
+        <!-- Least-to-Most Mastery Summary Preview Box -->
+        <section aria-labelledby="student-ranking-preview-heading" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <h3 id="student-ranking-preview-heading" class="text-lg font-bold text-slate-900">
+            Your Least-to-Most Mastered Snapshot
+          </h3>
+          <p class="text-sm text-slate-600 mt-1 mb-4">
+            Updates live as you rate topics. Topics rated 1 or 2 appear first as your highest-priority review areas.
+          </p>
+          <div id="student-mastery-snapshot" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+              <h4 class="font-bold text-amber-950 mb-2">Least Mastered (Priority Focus)</h4>
+              <ol id="snapshot-least-list" class="list-decimal list-inside space-y-1 text-amber-950">
+                <li class="text-amber-800 italic">Rate topics to see your lowest-mastery areas.</li>
+              </ol>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+              <h4 class="font-bold text-emerald-950 mb-2">Most Mastered (Strengths)</h4>
+              <ol id="snapshot-most-list" class="list-decimal list-inside space-y-1 text-emerald-950">
+                <li class="text-emerald-800 italic">Rate topics to see your strongest areas.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- Submit Action Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p class="text-sm text-slate-700">
+            Submitting sends your response in real time to the Teacher Live Dashboard.
+          </p>
+          <button
+            id="btn-submit-survey"
+            type="submit"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-bold text-base shadow-sm transition min-h-[48px]"
+          >
+            Submit Survey Response
+          </button>
+        </div>
+      </form>
+
+      <!-- Confirmation Card (Shown after successful submission) -->
+      <div
+        id="submission-confirmation"
+        role="region"
+        aria-labelledby="confirmation-heading"
+        aria-live="polite"
+        class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-600 p-6 text-emerald-950 shadow-xs"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 id="confirmation-heading" class="text-xl font-extrabold text-emerald-900">
+              Response Submitted Successfully!
+            </h3>
+            <p id="confirmation-summary" class="mt-1 text-sm sm:text-base text-emerald-900"></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              id="btn-submit-another"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm transition min-h-[44px]"
+            >
+              Submit Another Response
+            </button>
+            <button
+              id="btn-view-dashboard-after"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-emerald-100 text-emerald-950 border border-emerald-400 font-semibold text-sm transition min-h-[44px]"
+            >
+              View Live Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TEACHER LIVE DASHBOARD VIEW                                           -->
+    <!-- ===================================================================== -->
+    <section id="view-teacher" aria-labelledby="teacher-heading" class="hidden space-y-6">
+      <!-- Teacher PIN Gate (Optional / Quick Unlock) -->
+      <div id="teacher-pin-gate" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs max-w-xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-bold mb-3">
+          Teacher Access
+        </div>
+        <h2 id="teacher-heading" class="text-2xl font-bold text-slate-900">
+          Teacher Live Dashboard
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Monitor student submissions in real time, inspect topics ordered from <strong>Least Mastered to Most Mastered</strong>,
+          export CSV reports, or manage test entries. Default passcode is <code class="px-1.5 py-0.5 bg-slate-100 rounded font-bold text-slate-900">2026</code>
+          (or click <em>Quick Live View</em>).
+        </p>
+
+        <form id="teacher-pin-form" class="mt-5 space-y-4">
+          <div>
+            <label for="teacher-pin-input" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Teacher PIN / Passcode
+            </label>
+            <input
+              id="teacher-pin-input"
+              type="password"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="Enter PIN (default: 2026)"
+              class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-slate-900 focus:border-blue-700 min-h-[44px]"
+            />
+            <p id="pin-error-msg" role="alert" class="hidden mt-1.5 text-sm font-semibold text-rose-700">
+              Incorrect PIN. Try 2026 or select Quick Live View.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm transition min-h-[44px]"
+            >
+              Unlock Dashboard
+            </button>
+            <button
+              id="btn-quick-live-view"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-semibold text-sm transition min-h-[44px]"
+            >
+              Quick Live View
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Unlocked Live Dashboard Content -->
+      <div id="teacher-dashboard-content" class="hidden space-y-6">
+        <!-- Header & Controls -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900">
+                <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" aria-hidden="true"></span>
+                LIVE SYNC
+              </span>
+              <span class="text-xs font-medium text-slate-500" id="dashboard-mode-label">Real-Time Listener Active</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+              English Specialization Mastery Monitor
+            </h2>
+            <p class="text-sm text-slate-600 mt-0.5">
+              Topics are sorted from <strong>Least Mastered</strong> (lowest average score) to <strong>Most Mastered</strong> (highest average score).
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="btn-export-csv"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm transition min-h-[44px]"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Export CSV
+            </button>
+            <button
+              id="btn-clear-test-data"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 font-semibold text-sm transition min-h-[44px]"
+            >
+              Clear Test Data
+            </button>
+            <button
+              id="btn-lock-dashboard"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-semibold text-sm transition min-h-[44px]"
+            >
+              Lock PIN
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Submissions</p>
+            <p id="kpi-total-responses" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+            <p id="kpi-latest-time" class="text-xs text-slate-500 mt-1">No responses yet</p>
+          </div>
+
+          <div class="bg-amber-50/80 rounded-2xl border border-amber-300 p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-900">Least Mastered Topic</p>
+            <p id="kpi-least-topic" class="text-base sm:text-lg font-extrabold text-amber-950 mt-1 leading-snug">—</p>
+            <p id="kpi-least-avg" class="text-xs font-semibold text-amber-900 mt-1">Avg: — / 5.00</p>
+          </div>
+
+          <div class="bg-emerald-50/80 rounded-2xl border border-emerald-300 p-5 shadow-xs">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-900">Most Mastered Topic</p>
+            <p id="kpi-most-topic" class="text-base sm:text-lg font-extrabold text-emerald-950 mt-1 leading-snug">—</p>
+            <p id="kpi-most-avg" class="text-xs font-semibold text-emerald-900 mt-1">Avg: — / 5.00</p>
+          </div>
+        </div>
+
+        <!-- Visual Breakdown: Least Mastered to Most Mastered -->
+        <section aria-labelledby="breakdown-heading" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+            <div>
+              <h3 id="breakdown-heading" class="text-lg font-bold text-slate-900">
+                Mastery Breakdown (Least Mastered &rarr; Most Mastered)
+              </h3>
+              <p class="text-sm text-slate-600">
+                Lower averages indicate topics requiring immediate instructional review or remedial support.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              <span class="inline-flex items-center gap-1 text-rose-800"><span class="w-3 h-3 rounded-xs bg-rose-600 inline-block" aria-hidden="true"></span> High Remedial Need (&lt; 2.5)</span>
+              <span class="inline-flex items-center gap-1 text-amber-800"><span class="w-3 h-3 rounded-xs bg-amber-500 inline-block" aria-hidden="true"></span> Developing (2.5–3.49)</span>
+              <span class="inline-flex items-center gap-1 text-emerald-800"><span class="w-3 h-3 rounded-xs bg-emerald-600 inline-block" aria-hidden="true"></span> Mastered (3.5+)</span>
+            </div>
+          </div>
+
+          <div id="mastery-bars-container" class="space-y-3.5">
+            <p class="text-sm text-slate-500 italic py-4">Waiting for student responses...</p>
+          </div>
+        </section>
+
+        <!-- Individual Student Response Log -->
+        <section aria-labelledby="response-log-heading" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <h3 id="response-log-heading" class="text-lg font-bold text-slate-900">
+            Individual Student Response Log
+          </h3>
+          <p class="text-sm text-slate-600 mt-1 mb-4">
+            Expand any submission to inspect all 18 topic ratings, least mastered topic, and most mastered topic.
+          </p>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+              <thead class="bg-slate-100 text-slate-800 font-bold">
+                <tr>
+                  <th scope="col" class="py-3 px-4">Student</th>
+                  <th scope="col" class="py-3 px-4">ID / Section</th>
+                  <th scope="col" class="py-3 px-4">Class Mean</th>
+                  <th scope="col" class="py-3 px-4">Lowest Rated Field</th>
+                  <th scope="col" class="py-3 px-4">Submitted</th>
+                  <th scope="col" class="py-3 px-4 text-right">Details</th>
+                </tr>
+              </thead>
+              <tbody id="responses-table-body" class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td colspan="6" class="py-6 px-4 text-center text-slate-500 italic">
+                    No student submissions recorded yet.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Accessible Confirmation Modal (replaces browser confirm()) -->
+    <div
+      id="confirm-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirm-modal-title"
+      aria-describedby="confirm-modal-desc"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+    >
+      <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl">
+        <h3 id="confirm-modal-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+        <p id="confirm-modal-desc" class="mt-2 text-sm text-slate-700 leading-relaxed"></p>
+        <div class="mt-6 flex justify-end gap-3">
+          <button
+            id="btn-modal-cancel"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition min-h-[42px]"
+          >
+            Cancel
+          </button>
+          <button
+            id="btn-modal-confirm"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-semibold text-sm transition min-h-[42px]"
+          >
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>LEAST to MOST Mastered — English Specialization Survey (18 Core Fields)</span>
+      <span>Accessible WCAG-aligned interface with real-time live updates</span>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Real-Time Firebase Sync -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. EXACT 18 ENGLISH SPECIALIZATION FIELDS (IN REQUIRED ORDER)
+    // =========================================================================
+    const SPECIALIZATION_TOPICS = [
+      "Remedial Instruction in English",
+      "English for Specific Purposes",
+      "Introduction to Linguistics",
+      "Structure of English",
+      "Literary Criticism",
+      "Mythology and Folklore",
+      "Afro-Asian Literature",
+      "English and American Literature",
+      "The Teaching of Speaking",
+      "Teaching of Listening and Reading",
+      "Teaching of Literature",
+      "Preparation and Evaluation of Instructional Materials",
+      "Language and Literature Assessment",
+      "Language Research",
+      "Campus Journalism",
+      "Translation and Editing of Text",
+      "Speech and Stage Arts",
+      "Creative Writing"
+    ];
+
+    const RATING_LABELS = {
+      1: "Least Mastered",
+      2: "Developing",
+      3: "Moderately Mastered",
+      4: "Mostly Mastered",
+      5: "Most Mastered"
+    };
+
+    const TEACHER_PIN = "2026";
+
+    // =========================================================================
+    // 2. APPLICATION STATE & FIREBASE INITIALIZATION
+    // =========================================================================
+    const state = {
+      // Ordered list of topic indices (0..17) so students can move rows up/down or preview Least->Most
+      orderedIndices: SPECIALIZATION_TOPICS.map((_, idx) => idx),
+      // Map of topicIndex (0..17) -> numeric rating (1..5)
+      ratings: {},
+      // Sorted preview toggle in student survey
+      sortedPreviewActive: false,
+      // Teacher dashboard unlocked state
+      teacherUnlocked: false,
+      // Real-time submissions array
+      submissions: [],
+      // Firebase readiness
+      db: null,
+      auth: null,
+      userId: null,
+      collectionRef: null,
+      usingFallbackMemory: false,
+      unsubscribeSnapshot: null
+    };
+
+    // Fallback in-memory store if Firebase config is absent in an offline/preview sandbox
+    const memoryStore = [];
+    const memoryListeners = new Set();
+
+    function notifyMemoryListeners() {
+      const sorted = [...memoryStore].sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
+      memoryListeners.forEach((fn) => fn(sorted));
+    }
+
+    function setSyncStatus(statusType, text) {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-status-text");
+      if (!dot || !label) return;
+      label.textContent = text;
+      dot.className = "inline-block w-2.5 h-2.5 rounded-full ";
+      if (statusType === "live") {
+        dot.className += "bg-emerald-400";
+      } else if (statusType === "local") {
+        dot.className += "bg-sky-400";
+      } else {
+        dot.className += "bg-amber-400";
+      }
+    }
+
+    async function initFirebaseAndRealtime() {
+      try {
+        const hasFirebaseConfig = typeof __firebase_config !== "undefined" && Boolean(__firebase_config);
+        if (!hasFirebaseConfig) {
+          throw new Error("No external Firebase configuration provided; using live local session sync.");
+        }
+
+        const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "english-spec-survey";
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const uid = auth.currentUser?.uid || "anonymous-user";
+        const colRef = collection(db, "artifacts", appId, "public", "data", "least_to_most_responses");
+
+        state.db = db;
+        state.auth = auth;
+        state.userId = uid;
+        state.collectionRef = colRef;
+        state.usingFallbackMemory = false;
+
+        setSyncStatus("live", "Real-time cloud sync connected — updates appear live across devices");
+
+        state.unsubscribeSnapshot = onSnapshot(
+          colRef,
+          (snapshot) => {
+            const rows = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data() || {};
+              rows.push({
+                id: docSnap.id,
+                studentName: data.studentName || "Anonymous",
+                studentId: data.studentId || "—",
+                ratings: data.ratings || {},
+                submittedAt: data.submittedAt || new Date().toISOString(),
+                submittedAtMs: data.submittedAtMs || Date.now()
+              });
+            });
+            rows.sort((a, b) => (b.submittedAtMs || 0) - (a.submittedAtMs || 0));
+            state.submissions = rows;
+            renderTeacherDashboard();
+          },
+          (err) => {
+            console.error("Firestore snapshot error:", err);
+            setSyncStatus("local", "Live session sync active (retrying connection)");
+          }
+        );
+      } catch (err) {
+        console.warn("Realtime fallback mode:", err.message || err);
+        state.usingFallbackMemory = true;
+        setSyncStatus("local", "Live session sync active (in-memory real-time mode)");
+        memoryListeners.add((rows) => {
+          state.submissions = rows;
+          renderTeacherDashboard();
+        });
+        notifyMemoryListeners();
+      }
+    }
+
+    // =========================================================================
+    // 3. ACCESSIBILITY HELPERS & CUSTOM MODAL
+    // =========================================================================
+    function announce(message, assertive = false) {
+      const target = document.getElementById(assertive ? "aria-live-assertive" : "aria-live-polite");
+      if (!target) return;
+      target.textContent = "";
+      requestAnimationFrame(() => {
+        target.textContent = message;
+      });
+    }
+
+    function showToast(message, variant = "info") {
+      const toast = document.getElementById("global-toast");
+      if (!toast) return;
+      const styles = {
+        info: "bg-blue-50 border-blue-300 text-blue-950",
+        success: "bg-emerald-50 border-emerald-400 text-emerald-950",
+        error: "bg-rose-50 border-rose-400 text-rose-950"
+      };
+      toast.className = `mb-6 rounded-xl border p-4 text-sm font-semibold shadow-xs ${styles[variant] || styles.info}`;
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      announce(message, variant === "error");
+    }
+
+    function openConfirmModal(title, description, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      const titleEl = document.getElementById("confirm-modal-title");
+      const descEl = document.getElementById("confirm-modal-desc");
+      const confirmBtn = document.getElementById("btn-modal-confirm");
+      const cancelBtn = document.getElementById("btn-modal-cancel");
+
+      titleEl.textContent = title;
+      descEl.textContent = description;
+      modal.classList.remove("hidden");
+      cancelBtn.focus();
+
+      function cleanup() {
+        modal.classList.add("hidden");
+        confirmBtn.removeEventListener("click", handleConfirm);
+        cancelBtn.removeEventListener("click", handleCancel);
+        document.removeEventListener("keydown", handleKey);
+      }
+
+      function handleConfirm() {
+        cleanup();
+        onConfirm();
+      }
+
+      function handleCancel() {
+        cleanup();
+      }
+
+      function handleKey(e) {
+        if (e.key === "Escape") handleCancel();
+      }
+
+      confirmBtn.addEventListener("click", handleConfirm);
+      cancelBtn.addEventListener("click", handleCancel);
+      document.addEventListener("keydown", handleKey);
+    }
+
+    // =========================================================================
+    // 4. VIEW SWITCHING & SHARE LINK
+    // =========================================================================
+    function switchView(viewName) {
+      const tabStudent = document.getElementById("tab-student");
+      const tabTeacher = document.getElementById("tab-teacher");
+      const viewStudent = document.getElementById("view-student");
+      const viewTeacher = document.getElementById("view-teacher");
+
+      const isStudent = viewName === "student";
+
+      tabStudent.setAttribute("aria-selected", String(isStudent));
+      tabTeacher.setAttribute("aria-selected", String(!isStudent));
+
+      if (isStudent) {
+        tabStudent.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-blue-700 text-white shadow-xs min-h-[40px]";
+        tabTeacher.className = "px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-white/70 transition min-h-[40px]";
+        viewStudent.classList.remove("hidden");
+        viewTeacher.classList.add("hidden");
+        announce("Switched to Student Survey view.");
+      } else {
+        tabTeacher.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-blue-700 text-white shadow-xs min-h-[40px]";
+        tabStudent.className = "px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-slate-900 hover:bg-white/70 transition min-h-[40px]";
+        viewTeacher.classList.remove("hidden");
+        viewStudent.classList.add("hidden");
+        announce("Switched to Teacher Live Dashboard view.");
+        renderTeacherDashboard();
+      }
+    }
+
+    function copyShareableLink() {
+      const shareUrl = window.location.href;
+      const label = document.getElementById("copy-link-label");
+
+      let copied = false;
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = shareUrl;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (e) {
+        copied = false;
+      }
+
+      if (copied) {
+        label.textContent = "Link Copied!";
+        showToast("Shareable survey link copied to clipboard. Share it with students across devices.", "success");
+        setTimeout(() => {
+          label.textContent = "Copy Share Link";
+        }, 2500);
+      } else {
+        showToast(`Share this link with students: ${shareUrl}`, "info");
+      }
+    }
+
+    // =========================================================================
+    // 5. STUDENT SURVEY RENDERING, INTERACTIONS & VALIDATION
+    // =========================================================================
+    function getDisplayIndices() {
+      if (!state.sortedPreviewActive) {
+        return [...state.orderedIndices];
+      }
+      // Sort by current rating ascending (unrated = 99 so they go to end), preserving relative order
+      return [...state.orderedIndices].sort((a, b) => {
+        const ra = state.ratings[a] ?? 99;
+        const rb = state.ratings[b] ?? 99;
+        if (ra !== rb) return ra - rb;
+        return state.orderedIndices.indexOf(a) - state.orderedIndices.indexOf(b);
+      });
+    }
+
+    function moveTopic(topicIdx, direction) {
+      const currentPos = state.orderedIndices.indexOf(topicIdx);
+      if (currentPos === -1) return;
+      const targetPos = direction === "up" ? currentPos - 1 : currentPos + 1;
+      if (targetPos < 0 || targetPos >= state.orderedIndices.length) return;
+
+      const copy = [...state.orderedIndices];
+      const [item] = copy.splice(currentPos, 1);
+      copy.splice(targetPos, 0, item);
+      state.orderedIndices = copy;
+      state.sortedPreviewActive = false;
+
+      const btnSorted = document.getElementById("btn-toggle-sorted-preview");
+      btnSorted.setAttribute("aria-pressed", "false");
+      btnSorted.textContent = "Preview: Least → Most Mastered";
+
+      renderSurveyTopics();
+      announce(`${SPECIALIZATION_TOPICS[topicIdx]} moved ${direction}.`);
+    }
+
+    function renderSurveyTopics() {
+      const container = document.getElementById("topics-list-container");
+      if (!container) return;
+
+      const displayList = getDisplayIndices();
+      container.innerHTML = "";
+
+      displayList.forEach((topicIdx, position) => {
+        const topicName = SPECIALIZATION_TOPICS[topicIdx];
+        const canonicalNumber = topicIdx + 1;
+        const selectedRating = state.ratings[topicIdx];
+        const isFirst = position === 0;
+        const isLast = position === displayList.length - 1;
+
+        const row = document.createElement("fieldset");
+        row.className = "rounded-xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 transition hover:border-slate-300";
+
+        const headerRow = document.createElement("div");
+        headerRow.className = "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3";
+
+        const legend = document.createElement("legend");
+        legend.className = "text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2";
+        legend.innerHTML = `
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-100 text-blue-900 text-xs font-extrabold shrink-0">
+            ${canonicalNumber}
+          </span>
+          <span>${topicName}</span>
+        `;
+
+        const moveControls = document.createElement("div");
+        moveControls.className = "flex items-center gap-1.5 self-end sm:self-auto";
+
+        const badge = document.createElement("span");
+        badge.className = selectedRating
+          ? "text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900 mr-1"
+          : "text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-200/80 text-slate-700 mr-1";
+        badge.textContent = selectedRating ? `${selectedRating} — ${RATING_LABELS[selectedRating]}` : "Unrated";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.disabled = isFirst || state.sortedPreviewActive;
+        upBtn.setAttribute("aria-label", `Move ${topicName} up`);
+        upBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none min-h-[36px]";
+        upBtn.textContent = "↑ Up";
+        upBtn.addEventListener("click", () => moveTopic(topicIdx, "up"));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.disabled = isLast || state.sortedPreviewActive;
+        downBtn.setAttribute("aria-label", `Move ${topicName} down`);
+        downBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none min-h-[36px]";
+        downBtn.textContent = "↓ Down";
+        downBtn.addEventListener("click", () => moveTopic(topicIdx, "down"));
+
+        moveControls.appendChild(badge);
+        moveControls.appendChild(upBtn);
+        moveControls.appendChild(downBtn);
+
+        headerRow.appendChild(legend);
+        headerRow.appendChild(moveControls);
+        row.appendChild(headerRow);
+
+        // Accessible 1..5 Radio Group
+        const radioGrid = document.createElement("div");
+        radioGrid.className = "grid grid-cols-2 sm:grid-cols-5 gap-2";
+
+        for (let val = 1; val <= 5; val++) {
+          const radioId = `topic-${topicIdx}-val-${val}`;
+          const groupName = `topic_rating_${topicIdx}`;
+
+          const wrapper = document.createElement("div");
+          wrapper.className = val === 5 ? "col-span-2 sm:col-span-1" : "";
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.id = radioId;
+          input.name = groupName;
+          input.value = String(val);
+          input.checked = selectedRating === val;
+          input.className = "rating-radio sr-only";
+          input.setAttribute("aria-label", `${topicName}: ${val} out of 5 — ${RATING_LABELS[val]}`);
+
+          input.addEventListener("change", () => {
+            state.ratings[topicIdx] = val;
+            updateCompletionAndSnapshot();
+            renderSurveyTopics();
+            announce(`${topicName} set to ${val}, ${RATING_LABELS[val]}.`);
+          });
+
+          const pill = document.createElement("label");
+          pill.htmlFor = radioId;
+          pill.className =
+            "rating-pill flex flex-col items-center justify-center text-center px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-800 hover:border-blue-500 hover:bg-blue-50/50 cursor-pointer transition min-h-[52px]";
+          pill.innerHTML = `
+            <span class="text-sm font-bold">${val}</span>
+            <span class="text-[11px] leading-tight mt-0.5">${RATING_LABELS[val]}</span>
+          `;
+
+          wrapper.appendChild(input);
+          wrapper.appendChild(pill);
+          radioGrid.appendChild(wrapper);
+        }
+
+        row.appendChild(radioGrid);
+        container.appendChild(row);
+      });
+    }
+
+    function updateCompletionAndSnapshot() {
+      const total = SPECIALIZATION_TOPICS.length;
+      const ratedEntries = Object.entries(state.ratings)
+        .map(([idx, val]) => ({ idx: Number(idx), val: Number(val), name: SPECIALIZATION_TOPICS[Number(idx)] }))
+        .filter((item) => !Number.isNaN(item.val));
+
+      const counterEl = document.getElementById("completion-counter");
+      if (counterEl) {
+        counterEl.textContent = `${ratedEntries.length} / ${total} Rated`;
+      }
+
+      const leastList = document.getElementById("snapshot-least-list");
+      const mostList = document.getElementById("snapshot-most-list");
+      if (!leastList || !mostList) return;
+
+      if (ratedEntries.length === 0) {
+        leastList.innerHTML = `<li class="text-amber-800 italic">Rate topics to see your lowest-mastery areas.</li>`;
+        mostList.innerHTML = `<li class="text-emerald-800 italic">Rate topics to see your strongest areas.</li>`;
+        return;
+      }
+
+      const sortedAsc = [...ratedEntries].sort((a, b) => a.val - b.val || a.idx - b.idx);
+      const sortedDesc = [...ratedEntries].sort((a, b) => b.val - a.val || a.idx - b.idx);
+
+      leastList.innerHTML = sortedAsc
+        .slice(0, 5)
+        .map((item) => `<li><strong>${item.name}</strong> <span class="font-semibold">(${item.val}/5)</span></li>`)
+        .join("");
+
+      mostList.innerHTML = sortedDesc
+        .slice(0, 5)
+        .map((item) => `<li><strong>${item.name}</strong> <span class="font-semibold">(${item.val}/5)</span></li>`)
+        .join("");
+    }
+
+    async function handleSurveySubmit(e) {
+      e.preventDefault();
+
+      const missing = [];
+      for (let i = 0; i < SPECIALIZATION_TOPICS.length; i++) {
+        if (!state.ratings[i]) {
+          missing.push(`${i + 1}. ${SPECIALIZATION_TOPICS[i]}`);
+        }
+      }
+
+      const alertBox = document.getElementById("form-validation-alert");
+      const alertDetail = document.getElementById("validation-detail");
+
+      if (missing.length > 0) {
+        alertBox.classList.remove("hidden");
+        alertDetail.textContent = `Missing ${missing.length} topic(s): ${missing.slice(0, 4).join("; ")}${missing.length > 4 ? ", and more" : ""}.`;
+        alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        announce(`Form incomplete. ${missing.length} topics still need a rating.`, true);
+        return;
+      }
+
+      alertBox.classList.add("hidden");
+
+      const nameInput = document.getElementById("student-name").value.trim();
+      const idInput = document.getElementById("student-id").value.trim();
+      const nowMs = Date.now();
+      const nowIso = new Date(nowMs).toISOString();
+
+      const payload = {
+        studentName: nameInput || "Anonymous Student",
+        studentId: idInput || "Not Provided",
+        ratings: { ...state.ratings },
+        submittedAt: nowIso,
+        submittedAtMs: nowMs
+      };
+
+      const submitBtn = document.getElementById("btn-submit-survey");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+
+      try {
+        if (!state.usingFallbackMemory && state.collectionRef) {
+          await addDoc(state.collectionRef, payload);
+        } else {
+          memoryStore.push({ id: `local-${nowMs}-${Math.random().toString(36).slice(2, 7)}`, ...payload });
+          notifyMemoryListeners();
+        }
+
+        // Compute student's personal least & most mastered for confirmation
+        const entries = SPECIALIZATION_TOPICS.map((name, idx) => ({ name, val: state.ratings[idx] }));
+        const minVal = Math.min(...entries.map((x) => x.val));
+        const maxVal = Math.max(...entries.map((x) => x.val));
+        const leastNames = entries.filter((x) => x.val === minVal).map((x) => x.name).slice(0, 3).join(", ");
+        const mostNames = entries.filter((x) => x.val === maxVal).map((x) => x.name).slice(0, 3).join(", ");
+
+        document.getElementById("survey-form").classList.add("hidden");
+        const confBox = document.getElementById("submission-confirmation");
+        const confSummary = document.getElementById("confirmation-summary");
+        confSummary.innerHTML = `
+          Thank you, <strong>${escapeHtml(payload.studentName)}</strong>. Your 18-topic ratings are now live on the Teacher Dashboard.<br/>
+          <span class="block mt-1"><strong>Your Least Mastered (${minVal}/5):</strong> ${escapeHtml(leastNames)}</span>
+          <span class="block"><strong>Your Most Mastered (${maxVal}/5):</strong> ${escapeHtml(mostNames)}</span>
+        `;
+        confBox.classList.remove("hidden");
+        confBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        announce("Survey response submitted successfully and synced in real time.");
+      } catch (err) {
+        console.error("Submission error:", err);
+        showToast("Could not submit response right now. Please try again.", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Survey Response";
+      }
+    }
+
+    function resetSurveyForm() {
+      state.ratings = {};
+      state.orderedIndices = SPECIALIZATION_TOPICS.map((_, idx) => idx);
+      state.sortedPreviewActive = false;
+      document.getElementById("student-name").value = "";
+      document.getElementById("student-id").value = "";
+      document.getElementById("form-validation-alert").classList.add("hidden");
+      document.getElementById("submission-confirmation").classList.add("hidden");
+      document.getElementById("survey-form").classList.remove("hidden");
+      const btnSorted = document.getElementById("btn-toggle-sorted-preview");
+      btnSorted.setAttribute("aria-pressed", "false");
+      btnSorted.textContent = "Preview: Least → Most Mastered";
+      renderSurveyTopics();
+      updateCompletionAndSnapshot();
+      announce("Survey reset for a new response.");
+    }
+
+    function quickFillSampleRatings() {
+      // Realistic sample spread across 1..5 for testing
+      const samplePattern = [1, 2, 2, 3, 2, 4, 4, 3, 2, 2, 3, 3, 2, 1, 3, 3, 4, 4];
+      samplePattern.forEach((val, idx) => {
+        state.ratings[idx] = val;
+      });
+      renderSurveyTopics();
+      updateCompletionAndSnapshot();
+      showToast("Sample ratings (1–5) applied across all 18 English Specialization fields.", "info");
+    }
+
+    // =========================================================================
+    // 6. TEACHER LIVE DASHBOARD RENDERING, CSV EXPORT & TEST DATA CLEANUP
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function computeTopicAverages(submissions) {
+      return SPECIALIZATION_TOPICS.map((name, idx) => {
+        let sum = 0;
+        let count = 0;
+        submissions.forEach((sub) => {
+          const val = Number(sub.ratings?.[idx]);
+          if (val >= 1 && val <= 5) {
+            sum += val;
+            count += 1;
+          }
+        });
+        const avg = count > 0 ? sum / count : 0;
+        return {
+          index: idx,
+          number: idx + 1,
+          name,
+          avg,
+          count
+        };
+      });
+    }
+
+    function renderTeacherDashboard() {
+      const gate = document.getElementById("teacher-pin-gate");
+      const content = document.getElementById("teacher-dashboard-content");
+      if (!gate || !content) return;
+
+      if (!state.teacherUnlocked) {
+        gate.classList.remove("hidden");
+        content.classList.add("hidden");
+        return;
+      }
+
+      gate.classList.add("hidden");
+      content.classList.remove("hidden");
+
+      const subs = state.submissions;
+      const totalEl = document.getElementById("kpi-total-responses");
+      const latestTimeEl = document.getElementById("kpi-latest-time");
+      const leastTopicEl = document.getElementById("kpi-least-topic");
+      const leastAvgEl = document.getElementById("kpi-least-avg");
+      const mostTopicEl = document.getElementById("kpi-most-topic");
+      const mostAvgEl = document.getElementById("kpi-most-avg");
+
+      totalEl.textContent = String(subs.length);
+
+      if (subs.length === 0) {
+        latestTimeEl.textContent = "No responses yet";
+        leastTopicEl.textContent = "—";
+        leastAvgEl.textContent = "Avg: — / 5.00";
+        mostTopicEl.textContent = "—";
+        mostAvgEl.textContent = "Avg: — / 5.00";
+        document.getElementById("mastery-bars-container").innerHTML =
+          `<p class="text-sm text-slate-500 italic py-4">No student responses yet. Share the link so students can submit ratings.</p>`;
+        document.getElementById("responses-table-body").innerHTML =
+          `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-500 italic">No student submissions recorded yet.</td></tr>`;
+        return;
+      }
+
+      const latest = subs[0];
+      latestTimeEl.textContent = `Latest: ${new Date(latest.submittedAtMs || latest.submittedAt).toLocaleString()}`;
+
+      const stats = computeTopicAverages(subs);
+      // Sorted from LEAST Mastered (lowest avg) to MOST Mastered (highest avg)
+      const sortedLeastToMost = [...stats].sort((a, b) => a.avg - b.avg || a.number - b.number);
+      const leastItem = sortedLeastToMost[0];
+      const mostItem = sortedLeastToMost[sortedLeastToMost.length - 1];
+
+      leastTopicEl.textContent = `#${leastItem.number} ${leastItem.name}`;
+      leastAvgEl.textContent = `Avg: ${leastItem.avg.toFixed(2)} / 5.00 (${leastItem.count} ratings)`;
+
+      mostTopicEl.textContent = `#${mostItem.number} ${mostItem.name}`;
+      mostAvgEl.textContent = `Avg: ${mostItem.avg.toFixed(2)} / 5.00 (${mostItem.count} ratings)`;
+
+      // Render Visual Breakdown Bars (Least Mastered -> Most Mastered)
+      const barsContainer = document.getElementById("mastery-bars-container");
+      barsContainer.innerHTML = sortedLeastToMost
+        .map((item, rankIdx) => {
+          const pct = Math.max(4, Math.min(100, (item.avg / 5) * 100));
+          let barColor = "bg-emerald-600";
+          let badgeText = "Mastered";
+          let badgeClass = "bg-emerald-100 text-emerald-950";
+
+          if (item.avg < 2.5) {
+            barColor = "bg-rose-600";
+            badgeText = "High Remedial Priority";
+            badgeClass = "bg-rose-100 text-rose-950";
+          } else if (item.avg < 3.5) {
+            barColor = "bg-amber-500";
+            badgeText = "Developing";
+            badgeClass = "bg-amber-100 text-amber-950";
+          }
+
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-2">
+                <div class="text-sm font-bold text-slate-900">
+                  <span class="text-slate-500 mr-1.5">${rankIdx + 1}.</span>
+                  ${escapeHtml(item.name)}
+                  <span class="text-xs font-medium text-slate-500 ml-1">(Field #${item.number})</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+                  <span class="text-sm font-extrabold text-slate-900">${item.avg.toFixed(2)} <span class="text-xs font-normal text-slate-500">/ 5.00</span></span>
+                </div>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden" role="meter" aria-label="${escapeHtml(item.name)} average mastery" aria-valuenow="${item.avg.toFixed(2)}" aria-valuemin="1" aria-valuemax="5">
+                <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      // Render Individual Student Response Log
+      const tbody = document.getElementById("responses-table-body");
+      tbody.innerHTML = subs
+        .map((sub, rowIdx) => {
+          const vals = SPECIALIZATION_TOPICS.map((_, i) => Number(sub.ratings?.[i])).filter((v) => v >= 1 && v <= 5);
+          const mean = vals.length > 0 ? (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2) : "—";
+
+          // Find lowest rated field(s) for this student
+          let minVal = 6;
+          const lowestFields = [];
+          SPECIALIZATION_TOPICS.forEach((topic, i) => {
+            const v = Number(sub.ratings?.[i]);
+            if (v >= 1 && v <= 5) {
+              if (v < minVal) {
+                minVal = v;
+                lowestFields.length = 0;
+                lowestFields.push(`${topic} (${v})`);
+              } else if (v === minVal) {
+                lowestFields.push(`${topic} (${v})`);
+              }
+            }
+          });
+
+          const detailId = `detail-row-${rowIdx}`;
+          const formattedTime = new Date(sub.submittedAtMs || sub.submittedAt).toLocaleString();
+
+          const breakdownItems = SPECIALIZATION_TOPICS.map((topic, i) => {
+            const v = sub.ratings?.[i] ?? "—";
+            return `<li class="flex items-center justify-between gap-2 py-1 px-2.5 rounded-lg bg-white border border-slate-200 text-xs">
+              <span class="font-medium text-slate-800">${i + 1}. ${escapeHtml(topic)}</span>
+              <span class="font-extrabold text-blue-900 shrink-0">${v}/5</span>
+            </li>`;
+          }).join("");
+
+          return `
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(sub.studentName)}</td>
+              <td class="py-3 px-4 text-slate-700">${escapeHtml(sub.studentId)}</td>
+              <td class="py-3 px-4 font-bold text-slate-900">${mean}</td>
+              <td class="py-3 px-4 text-amber-950 font-medium">${escapeHtml(lowestFields.slice(0, 2).join(", ") || "—")}</td>
+              <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${escapeHtml(formattedTime)}</td>
+              <td class="py-3 px-4 text-right">
+                <button
+                  type="button"
+                  data-toggle-detail="${detailId}"
+                  aria-expanded="false"
+                  aria-controls="${detailId}"
+                  class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
+                >
+                  Inspect
+                </button>
+              </td>
+            </tr>
+            <tr id="${detailId}" class="hidden bg-slate-50">
+              <td colspan="6" class="p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+                  All 18 Specialization Ratings — ${escapeHtml(sub.studentName)}
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${breakdownItems}
+                </ul>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      // Attach row expand listeners
+      tbody.querySelectorAll("[data-toggle-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-toggle-detail");
+          const detailRow = document.getElementById(targetId);
+          if (!detailRow) return;
+          const isExpanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!isExpanded));
+          btn.textContent = isExpanded ? "Inspect" : "Hide";
+          detailRow.classList.toggle("hidden", isExpanded);
+        });
+      });
+    }
+
+    function exportSubmissionsCsv() {
+      if (state.submissions.length === 0) {
+        showToast("No student submissions available to export.", "info");
+        return;
+      }
+
+      const headers = [
+        "Submission ID",
+        "Student Name",
+        "Student ID / Section",
+        "Submitted At",
+        ...SPECIALIZATION_TOPICS.map((t, i) => `Q${i + 1}: ${t}`)
+      ];
+
+      const escapeCsv = (val) => {
+        const s = String(val ?? "");
+        if (s.includes(",") || s.includes('"') || s.includes("\n")) {
+          return `"${s.replace(/"/g, '""')}"`;
+        }
+        return s;
+      };
+
+      const lines = [headers.map(escapeCsv).join(",")];
+
+      state.submissions.forEach((sub) => {
+        const row = [
+          sub.id,
+          sub.studentName,
+          sub.studentId,
+          new Date(sub.submittedAtMs || sub.submittedAt).toISOString(),
+          ...SPECIALIZATION_TOPICS.map((_, i) => sub.ratings?.[i] ?? "")
+        ];
+        lines.push(row.map(escapeCsv).join(","));
+      });
+
+      const csvContent = lines.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `least-to-most-mastered-responses-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("CSV export downloaded successfully.", "success");
+    }
+
+    async function clearAllTestSubmissions() {
+      openConfirmModal(
+        "Clear All Survey Submissions?",
+        "This will permanently remove all recorded student responses from the live dashboard. Use this only to clear test data.",
+        async () => {
+          try {
+            if (!state.usingFallbackMemory && state.db && state.collectionRef) {
+              const snap = await getDocs(state.collectionRef);
+              const deletions = [];
+              snap.forEach((docSnap) => {
+                deletions.push(deleteDoc(doc(state.db, state.collectionRef.path, docSnap.id)));
+              });
+              await Promise.all(deletions);
+            } else {
+              memoryStore.length = 0;
+              notifyMemoryListeners();
+            }
+            showToast("All test submissions have been cleared.", "success");
+          } catch (err) {
+            console.error("Failed to clear submissions:", err);
+            showToast("Unable to clear submissions right now.", "error");
+          }
+        }
+      );
+    }
+
+    // =========================================================================
+    // 7. EVENT WIRING & INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Initial render of survey topics
+      renderSurveyTopics();
+      updateCompletionAndSnapshot();
+
+      // Mode switcher
+      document.getElementById("tab-student").addEventListener("click", () => switchView("student"));
+      document.getElementById("tab-teacher").addEventListener("click", () => switchView("teacher"));
+      document.getElementById("btn-view-dashboard-after").addEventListener("click", () => {
+        switchView("teacher");
+        if (!state.teacherUnlocked) {
+          state.teacherUnlocked = true;
+          renderTeacherDashboard();
+        }
+      });
+
+      // Shareable link
+      document.getElementById("btn-copy-link").addEventListener("click", copyShareableLink);
+
+      // Survey helpers & form
+      document.getElementById("btn-sample-fill").addEventListener("click", quickFillSampleRatings);
+      document.getElementById("btn-clear-ratings").addEventListener("click", () => {
+        state.ratings = {};
+        renderSurveyTopics();
+        updateCompletionAndSnapshot();
+        announce("All topic ratings cleared.");
+      });
+
+      document.getElementById("btn-toggle-sorted-preview").addEventListener("click", (e) => {
+        state.sortedPreviewActive = !state.sortedPreviewActive;
+        const pressed = state.sortedPreviewActive;
+        e.currentTarget.setAttribute("aria-pressed", String(pressed));
+        e.currentTarget.textContent = pressed
+          ? "Showing: Least → Most Mastered (Reset Order)"
+          : "Preview: Least → Most Mastered";
+        renderSurveyTopics();
+        announce(
+          pressed
+            ? "Topics sorted from least mastered to most mastered for preview."
+            : "Topics restored to standard specialization order."
+        );
+      });
+
+      document.getElementById("survey-form").addEventListener("submit", handleSurveySubmit);
+      document.getElementById("btn-submit-another").addEventListener("click", resetSurveyForm);
+
+      // Teacher PIN gate & dashboard actions
+      document.getElementById("teacher-pin-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pinVal = document.getElementById("teacher-pin-input").value.trim();
+        const errMsg = document.getElementById("pin-error-msg");
+        if (pinVal === TEACHER_PIN) {
+          errMsg.classList.add("hidden");
+          state.teacherUnlocked = true;
+          renderTeacherDashboard();
+          announce("Teacher Live Dashboard unlocked.");
+        } else {
+          errMsg.classList.remove("hidden");
+          announce("Incorrect PIN entered.", true);
+        }
+      });
+
+      document.getElementById("btn-quick-live-view").addEventListener("click", () => {
+        document.getElementById("pin-error-msg").classList.add("hidden");
+        state.teacherUnlocked = true;
+        renderTeacherDashboard();
+        announce("Opened Teacher Live Dashboard in quick live view.");
+      });
+
+      document.getElementById("btn-lock-dashboard").addEventListener("click", () => {
+        state.teacherUnlocked = false;
+        document.getElementById("teacher-pin-input").value = "";
+        renderTeacherDashboard();
+        announce("Teacher Live Dashboard locked.");
+      });
+
+      document.getElementById("btn-export-csv").addEventListener("click", exportSubmissionsCsv);
+      document.getElementById("btn-clear-test-data").addEventListener("click", clearAllTestSubmissions);
+
+      // Initialize real-time sync
+      initFirebaseAndRealtime();
+    });
+  </script>
+</body>
+</html>
